@@ -1,0 +1,29 @@
+{
+  "restaurants": {
+    "imported": 0,
+    "updated": 120,
+    "rejected": 0,
+    "invalid": 0
+  },
+  "dishes": {
+    "imported": 2250,
+    "updated": 750,
+    "rejected": 0,
+    "invalid": 0
+  },
+  "allergens": {
+    "total": 7
+  },
+  "expected": {
+    "restaurants": 120,
+    "dishes": 3000
+  },
+  "dbTotals": {
+    "restaurants": 120,
+    "dishes": 3000,
+    "dishAllergenLinks": 3133,
+    "allergens": 7
+  },
+  "durationMs": 9591,
+  "importedAt": "2026-12-25T17:17:29.198Z"
+}
