@@ -12,13 +12,13 @@ For system diagrams, the 17-table schema specification, and engineering trade-of
 
 ## Live URLs
 
-- **Development URL**: `https://ais-dev-k7yakdxbqrwm7pieeu34sk-200214440782.asia-southeast1.run.app`
+- **Application URL**: `<APP_URL>` (set via `APP_URL` / `APP_BASE_URL`)
 - **Remote MCP Endpoint**: `<APP_URL>/mcp`
 - **Commerce REST API**: `<APP_URL>/api`
 - **Evaluation Token Endpoint**: `<APP_URL>/api/eval/token`
 - **Health Check**: `<APP_URL>/api/health`
 
-*(The app resolves `APP_URL` automatically in AI Studio and ignores placeholder `your-cloud-run-url` values.)*
+*(The app resolves `APP_URL` from the deployment environment and ignores placeholder `your-cloud-run-url` values.)*
 
 ---
 
@@ -26,7 +26,7 @@ For system diagrams, the 17-table schema specification, and engineering trade-of
 
 ### Prerequisites
 - Node.js **22+**
-- PostgreSQL 15+ (or native Cloud SQL PostgreSQL in AI Studio)
+- PostgreSQL 15+ (or Google Cloud SQL for PostgreSQL)
 - A server-side `GEMINI_API_KEY`
 
 ### Step-by-Step Setup
@@ -167,7 +167,7 @@ npx @modelcontextprotocol/inspector
 | Live Genie Smoke Verification | Complete | Verified 2-turn SSE chat: Turn 1 MCP search (22s), Turn 2 dietary refusal (10s) |
 | Full 25 / 40-Intent Eval Runner | Implemented | `npm run eval` / `npm run eval -- --all` ready (full batch run not yet executed) |
 | Build & Type Check | Complete | `vite build` and `tsc --noEmit` both pass cleanly |
-| GitHub Push / Public Cloud Run | Pending User | Publish via AI Studio UI or push locally with your own Git credentials |
+| GitHub Push / Public Cloud Run | Pending User | Push locally with your own Git credentials and deploy to your hosting platform |
 
 ### Security Verification Commands
 
@@ -184,7 +184,7 @@ gitleaks detect --source . --redact
 |---|---|---|
 | **Runtime Genie Agent** | Google Gemini (`@google/genai` Interactions API: `gemini-3.5-flash-lite` primary, `gemini-helium` fallback) | Parses natural-language intent, selects MCP tools, tracks multi-turn context, asks clarifying questions, and formats concise replies. Server-side only (`GEMINI_API_KEY` never exposed to the client). |
 | **Deterministic Guardrails (Non-AI)** | Backend TypeScript + PostgreSQL transactions | All critical rules run outside the prompt: diet/Jain/allergen blocking (`GuardrailService`), ₹35 delivery + 5% GST math in integer paise, single-restaurant cart lock, prompt-injection trust boundaries (`UNTRUSTED_CATALOG_DATA`), `cfm_...` confirmation ownership/TTL/single-use checks, >₹2,000 double confirmation, cancellation eligibility (`PLACED`/`ACCEPTED`), and persisted order simulation. |
-| **Development Assistance** | AI-assisted engineering (Google AI Studio Build) | Scaffolded full-stack modules, Drizzle schema, batched dataset seeder, remote MCP server, Genie agent loop, React UI components (including safe `MarkdownMessage` renderer), Vitest tests, eval runner, and docs. |
+| **Development Assistance** | AI-assisted engineering tools | Scaffolded full-stack modules, Drizzle schema, batched dataset seeder, remote MCP server, Genie agent loop, React UI components (including safe `MarkdownMessage` renderer), Vitest tests, eval runner, and docs. |
 | **Debugging & Production Fixes** | Live diagnostic verification & human-reviewed architecture | Diagnosed and fixed: (1) per-row seed timeout → batched multi-row upserts (~9.6s); (2) Node 22 `req.on('close')` SSE bug → `res.on('close')` + `X-Accel-Buffering: no` + 10s heartbeats; (3) exhausted `gemini-3.8-flash` (20 req/day Free Tier 429 stalls) → `gemini-3.5-flash-lite` default + automatic `gemini-helium` fallback + quota detection; (4) placeholder `APP_BASE_URL`/`MCP_PUBLIC_URL` filtering; (5) raw `**` chat formatting → dependency-free JSX Markdown renderer. |
 
 ---
