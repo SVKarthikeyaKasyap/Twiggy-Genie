@@ -3,6 +3,7 @@
   "appId": "1:722510189818:web:cdb8b861ecfe2fa72c2543",
   "apiKey": "AIzaSyCAhCtxTPh_q6NiPVUdIXL2cPvkxrCP5Hg",
   "authDomain": "data-plate-6b34d.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-twiggygenie-ba8a50a5-2f8d-447f-aae8-e1e97a818eb2",
   "storageBucket": "data-plate-6b34d.firebasestorage.app",
   "messagingSenderId": "722510189818",
   "measurementId": "",
